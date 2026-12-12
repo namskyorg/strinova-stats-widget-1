@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_outline"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:id="@+id/widget_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/widget_bg"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#1205080D"
+        android:contentDescription="@null" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_readability_scrim"
+        android:contentDescription="@null" />
+
+    <ImageView
+        android:id="@+id/widget_character"
+        android:layout_width="230dp"
+        android:layout_height="220dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="-14dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="fitStart"
+        android:adjustViewBounds="false"
+        android:contentDescription="Nhân vật người chơi"
+        android:visibility="gone" />
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <ImageView
+                android:id="@+id/widget_upload_action"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginEnd="2dp"
+                android:padding="5dp"
+                android:src="@drawable/ic_upload_action"
+                android:scaleType="fitCenter"
+                android:contentDescription="Thay ảnh nền" />
+
+            <ImageView
+                android:id="@+id/widget_refresh_action"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="5dp"
+                android:src="@drawable/ic_refresh_action"
+                android:scaleType="fitCenter"
+                android:contentDescription="Cập nhật dữ liệu" />
+        </LinearLayout>
+
+        <!-- Fixed compact profile band: name, live rank metadata and badge all remain visible. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="50dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="155dp"
+                android:layout_height="match_parent"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="1dp"
+                android:paddingEnd="1dp">
+
+                <TextView
+                    android:id="@+id/widget_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="28sp"
+                    android:letterSpacing="0.005"
+                    android:fontFamily="@font/saira_extrabold"
+                    android:shadowColor="#99000000"
+                    android:shadowRadius="3"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/widget_rank_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:text="—"
+                    android:textColor="#E3E6E9"
+                    android:textSize="9sp"
+                    android:letterSpacing="0.01"
+                    android:fontFamily="@font/saira_medium"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="31dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="2dp">
+                    <ImageView
+                        android:id="@+id/widget_rank_badge"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Rank badge"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="5dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="BẬC XẾP HẠNG"
+                            android:textColor="#E8C78A"
+                            android:textStyle="bold"
+                            android:textSize="6.5sp"
+                            android:letterSpacing="0.05"
+                            android:fontFamily="@font/saira_semibold"
+                            android:maxLines="1" />
+                        <TextView
+                            android:id="@+id/widget_rank_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/saira_bold"
+                            android:shadowColor="#99000000"
+                            android:shadowRadius="2"
+                            android:shadowDx="0"
+                            android:shadowDy="1"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/widget_stats_panel_container"
+            android:layout_width="match_parent"
+            android:layout_height="58dp">
+            <ImageView
+                android:id="@+id/widget_stats_panel_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:contentDescription="@null" />
+            <LinearLayout
+            android:id="@+id/widget_stats_panel_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            >
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="1dp">
+                <TextView
+                    android:id="@+id/widget_wr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/saira_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TỶ LỆ THẮNG"
+                    android:textColor="#E3E0D8"
+                    android:textSize="6.5sp"
+                    android:letterSpacing="0.005"
+                    android:fontFamily="@font/saira_medium" />
+            </LinearLayout>
+            <ImageView android:layout_width="1dp" android:layout_height="25dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="6dp">
+                <TextView
+                    android:id="@+id/widget_kd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/saira_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="K/D"
+                    android:textColor="#E3E0D8"
+                    android:textSize="6.5sp"
+                    android:fontFamily="@font/saira_medium" />
+            </LinearLayout>
+            <ImageView android:layout_width="1dp" android:layout_height="25dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="6dp">
+                <TextView
+                    android:id="@+id/widget_adr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/saira_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SÁT THƯƠNG TB"
+                    android:textColor="#E3E0D8"
+                    android:textSize="6.5sp"
+                    android:letterSpacing="0.0"
+                    android:fontFamily="@font/saira_medium" />
+            </LinearLayout>
+            <ImageView android:layout_width="1dp" android:layout_height="25dp" android:background="#44FFFFFF" android:contentDescription="@null" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="6dp">
+                <TextView
+                    android:id="@+id/widget_games"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/saira_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SỐ TRẬN"
+                    android:textColor="#E3E0D8"
+                    android:textSize="6.5sp"
+                    android:fontFamily="@font/saira_medium" />
+            </LinearLayout>
+        </LinearLayout>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/widget_updated"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:paddingStart="2dp"
+            android:paddingTop="1dp"
+            android:text=" "
+            android:textColor="#EEE0C8"
+            android:textSize="5sp"
+            android:letterSpacing="0.0"
+            android:fontFamily="@font/saira_regular"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_border_overlay"
+        android:contentDescription="@null" />
+</FrameLayout>

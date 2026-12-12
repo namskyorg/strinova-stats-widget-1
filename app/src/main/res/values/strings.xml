@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">STRINOVA Stats</string>
+    <string name="widget_label">STRINOVA Player Stats</string>
+    <string name="widget_description">Tiện ích thống kê Strinova công khai. Nhập UID người chơi và tùy chỉnh ảnh nền.</string>
+</resources>
