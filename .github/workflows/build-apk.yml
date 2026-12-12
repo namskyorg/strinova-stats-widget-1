@@ -59,7 +59,7 @@ jobs:
       - name: Upload public APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Strinova-Stats-Public-v2.0.1-APK
+          name: Strinova-Stats-Public-v2.0.2-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
