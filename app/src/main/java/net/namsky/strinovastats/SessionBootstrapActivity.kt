@@ -254,13 +254,65 @@ class SessionBootstrapActivity : Activity() {
 
         val script = """
             (function() {
-                var hero = document.querySelector('[data-hero-art] img');
-                var badge = document.querySelector('[data-testid="rank-badge"] img');
+                // Statnova does not guarantee a stable data-hero-art attribute.
+                // Discover the profile's actual full artwork by its asset path instead.
+                function statnovaAsset(raw, pattern) {
+                    if (!raw) return '';
+                    try {
+                        var u = new URL(raw, document.baseURI);
+                        if (u.origin !== location.origin || !pattern.test(u.pathname)) return '';
+                        return u.href;
+                    } catch (_) { return ''; }
+                }
+                function area(el) {
+                    var r = el.getBoundingClientRect();
+                    var rendered = Math.max(0, r.width) * Math.max(0, r.height);
+                    var natural = (el.naturalWidth || 0) * (el.naturalHeight || 0);
+                    return Math.max(rendered, natural * 0.01);
+                }
+                var artPattern = /^\/game\/art\/[0-9]+\.webp$/i;
+                var badgePattern = /^\/game\/badge\/.*\.webp$/i;
+                var artCandidates = [];
+                var badgeCandidates = [];
+                Array.prototype.forEach.call(document.querySelectorAll('img'), function(img) {
+                    var artUrl = statnovaAsset(img.currentSrc || img.src || img.getAttribute('data-src'), artPattern);
+                    if (artUrl) artCandidates.push({url: artUrl, alt: img.alt || '', score: area(img)});
+                    var badgeUrl = statnovaAsset(img.currentSrc || img.src || img.getAttribute('data-src'), badgePattern);
+                    if (badgeUrl) badgeCandidates.push({url: badgeUrl, alt: img.alt || '', score: area(img)});
+                });
+                // Some profile layouts paint the hero asset as a CSS background.
+                if (!artCandidates.length) {
+                    Array.prototype.forEach.call(document.querySelectorAll('*'), function(el) {
+                        var bg = getComputedStyle(el).backgroundImage || '';
+                        var match = /url\([\"']?(.*?)[\"']?\)/g;
+                        var found;
+                        while ((found = match.exec(bg)) !== null) {
+                            var url = statnovaAsset(found[1], artPattern);
+                            if (url) {
+                                var r = el.getBoundingClientRect();
+                                artCandidates.push({url: url, alt: '', score: Math.max(0, r.width) * Math.max(0, r.height)});
+                            }
+                        }
+                    });
+                }
+                // As a final fallback, include loaded Statnova game-art resources. This
+                // covers layouts that preload an image without keeping a plain <img> node.
+                if (!artCandidates.length && window.performance && performance.getEntriesByType) {
+                    performance.getEntriesByType('resource').forEach(function(entry) {
+                        var url = statnovaAsset(entry.name, artPattern);
+                        if (url) artCandidates.push({url: url, alt: '', score: 0});
+                    });
+                }
+                // Prefer the largest rendered game-art image so small thumbnails are ignored.
+                artCandidates.sort(function(a, b) { return b.score - a.score; });
+                badgeCandidates.sort(function(a, b) { return b.score - a.score; });
+                var hero = artCandidates[0] || null;
+                var badge = badgeCandidates[0] || null;
                 return {
-                    characterSrc: hero ? (hero.currentSrc || hero.src || '') : '',
-                    characterAlt: hero ? (hero.alt || '') : '',
-                    badgeSrc: badge ? (badge.currentSrc || badge.src || '') : '',
-                    badgeAlt: badge ? (badge.alt || '') : ''
+                    characterSrc: hero ? hero.url : '',
+                    characterAlt: hero ? hero.alt : '',
+                    badgeSrc: badge ? badge.url : '',
+                    badgeAlt: badge ? badge.alt : ''
                 };
             })();
         """.trimIndent()

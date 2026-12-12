@@ -1,4 +1,4 @@
-# STRINOVA Stats Widget Public v2.0.0
+# STRINOVA Stats Widget Public v2.0.2
 
 Bản public dành cho cộng đồng Strinova. APK không khóa vào UID của người tạo project: mỗi người cài ứng dụng, nhập UID trong game của chính mình và nhận dữ liệu từ hồ sơ Statnova tương ứng.
 
@@ -46,7 +46,7 @@ Workflow: `.github/workflows/build-apk.yml`
 - JDK 17
 - Gradle 8.9
 - Build: `clean assembleDebug`
-- Artifact: `Strinova-Stats-Public-v2.0.0-APK`
+- Artifact: `Strinova-Stats-Public-v2.0.2-APK`
 - Dùng stable debug keystore cache key hiện có của repository để các bản build tiếp theo giữ cùng chữ ký khi cache được giữ nguyên.
 
 ## Giới hạn phát hành
@@ -62,6 +62,12 @@ Workflow: `.github/workflows/build-apk.yml`
 This package installs a native Android home-screen widget. It does not register a MAIN/LAUNCHER activity, so it will not add a normal app shortcut to the launcher. The internal setup/configuration Activity remains available from the widget configuration flow and its controls. Add the widget from the device launcher’s Widgets picker.
 
 
-## Widget-only packaging correction (2.0.1)
+## Widget-only packaging correction (2.0.2)
 
 The public edition remains a native Android home-screen widget, following the prior Chika widget model. The internal MainActivity is retained only for widget setup/configuration and user actions; its MAIN/LAUNCHER intent filter is removed, so no normal app-drawer launcher shortcut is created. Add the widget through the launcher Widgets picker. The APK is only the Android installation package that carries the widget.
+
+
+## v2.0.2 – Fix ảnh nhân vật
+- Không còn phụ thuộc selector `[data-hero-art]` không ổn định.
+- Tự dò ảnh profile theo đường dẫn `/game/art/*.webp`, ưu tiên ảnh hiển thị lớn nhất; có hỗ trợ trường hợp ảnh được đặt bằng CSS background.
+- Rank badge tiếp tục được dò riêng từ `/game/badge/*.webp`.
